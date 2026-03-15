@@ -34,7 +34,7 @@ def login():
     password = request.form.get('password')
     
     cursor = db_conn.cursor()
-    cursor.execute(f"SELECT * FROM users WHERE username='{username}'")
+    cursor.execute("SELECT * FROM users WHERE username=?", (username,))
     user = cursor.fetchone()
 
     if user and password == user[1]:  # BAD: password compared directly without hashing
